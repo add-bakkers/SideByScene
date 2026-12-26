@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SideByScene</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+  <script src="shared/room-capacity.js" defer></script>
+  <script src="shared/english-text.js" defer></script>
+  <script src="shared/settings.js" defer></script>
+  <script src="ui/clipboard.js" defer></script>
+  <script src="ui/host-settings.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>SideByScene</h1>
+      <span id="role" hidden></span>
+    </header>
+    <p class="state" aria-live="polite"><span id="light" aria-hidden="true"></span><span id="status">Checking room status…</span></p>
+    <p id="count" hidden></p>
+    <button type="button" id="invite" class="primary" disabled>Copy sync link</button>
+    <p id="hint">Share the link with friends to watch together.</p>
+    <div class="actions">
+      <button type="button" id="settings" aria-haspopup="dialog" aria-expanded="false" hidden>Room settings</button>
+      <button type="button" id="follow" hidden>Sync with host</button>
+      <button type="button" id="leave" hidden>Leave room</button>
+    </div>
+    <p id="feedback" role="status" hidden></p>
+    <input id="manual" type="text" readonly aria-label="Sync link" hidden>
+  </main>
+</body>
+</html>

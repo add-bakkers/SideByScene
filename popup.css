@@ -1,0 +1,37 @@
+:root {
+  color-scheme: light dark;
+  --surface: #fff; --text: #18191d; --muted: #525a65; --line: #d9dce2;
+  --primary: #163c96; --on-primary: #fff; --chip: #edf1fa; --signal: #227249;
+  font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #1c1d21; --text: #f0f0f2; --muted: #b7bcc6; --line: #444751;
+    --primary: #abbeef; --on-primary: #172549; --chip: #303342; --signal: #7bc99e;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; width: 306px; color: var(--text); background: var(--surface); font-size: 14px; }
+main { padding: 19px 18px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+h1 { margin: 0; font-size: 20px; letter-spacing: .02em; line-height: 1.35; }
+#role { border-radius: 999px; background: var(--chip); padding: 3px 9px; font-size: 11px; font-weight: 600; }
+p { margin: 0; line-height: 1.55; }
+.state { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 3px; overflow-wrap: anywhere; }
+#light { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+#light[data-active="true"] { background: var(--signal); }
+#count, #hint, #feedback { color: var(--muted); font-size: 12px; }
+#count { padding-inline-start: 16px; }
+button, input { font: inherit; }
+button { border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 8px; cursor: pointer; padding: 7px 11px; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+button:hover:not(:disabled) { filter: brightness(.92); }
+button:disabled { opacity: .52; cursor: default; }
+button.primary { width: 100%; margin: 15px 0 7px; padding: 10px; background: var(--primary); color: var(--on-primary); border-color: transparent; font-weight: 600; }
+.actions { display: flex; gap: 8px; }
+.actions:has(button:not([hidden])) { margin-top: 14px; }
+.actions button { font-size: 12px; }
+#feedback { margin-top: 12px; }
+#manual { width: 100%; border-radius: 5px; padding: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.rs-copy-buffer { position: fixed; width: 1px; height: 1px; inset: 0 auto auto 0; opacity: 0; pointer-events: none; }

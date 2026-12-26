@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "SideByScene",
+  "description": "Share a sync link to watch YouTube videos and live streams in sync with friends.",
+  "version": "0.3.0",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "clipboardWrite"],
+  "host_permissions": ["https://www.youtube.com/*", "https://youtube.com/*"],
+  "action": {
+    "default_title": "SideByScene",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "background": {"service_worker": "worker.js", "type": "module"},
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self' wss://relay.damus.io wss://nos.lol wss://relay.primal.net"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://youtube.com/*"],
+      "js": ["youtube-main.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.youtube.com/*", "https://youtube.com/*"],
+      "js": ["shared/watch-page.js", "shared/room-capacity.js", "shared/english-text.js", "shared/settings.js", "playback/timeline.js", "playback/host-buffer.js", "player.js", "client.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.youtube.com/*", "https://youtube.com/*"],
+      "js": ["ui/clipboard.js", "ui/host-settings.js", "ui.js"],
+      "css": ["ui.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

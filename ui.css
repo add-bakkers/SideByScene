@@ -1,0 +1,326 @@
+#rs-yt-controls {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  flex: 0 0 auto;
+  gap: 6px;
+  margin-inline-start: 8px;
+  color: var(--yt-spec-text-primary, inherit);
+}
+#rs-yt-invite {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 6px;
+  min-width: var(--rs-share-height, 36px);
+  height: var(--rs-share-height, 36px);
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--yt-spec-button-chip-background, var(--yt-spec-additive-background, rgba(127,127,127,.16)));
+  color: inherit;
+  font: 500 14px/1 Roboto, Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#rs-yt-invite:hover {
+  background: var(--yt-spec-button-chip-background-hover, rgba(127,127,127,.28));
+}
+#rs-yt-invite:focus-visible, #rs-yt-role:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+#rs-yt-invite:disabled {
+  opacity: .65;
+  cursor: progress;
+}
+#rs-yt-invite svg {
+  width: 21px;
+  height: 21px;
+  color: inherit;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+#rs-yt-role, #rs-yt-guest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  border: none;
+  margin: 0;
+  padding: 0 14px;
+  height: var(--rs-share-height, 36px);
+  border-radius: 999px;
+  background: #0f705f;
+  color: #fff;
+  font: 600 14px/1 Roboto, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#rs-yt-role {
+  gap: 9px;
+  cursor: pointer;
+}
+#rs-yt-role::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+#rs-yt-role:hover, #rs-yt-role[aria-expanded="true"] {
+  background: #085849;
+}
+#rs-yt-role[aria-expanded="true"]::after {
+  transform: translateY(1px) rotate(225deg);
+}
+#rs-yt-role:focus-visible {
+  outline-color: var(--yt-spec-text-primary, #157464);
+}
+#rs-yt-guest {
+  background: #684aaa;
+}
+#rs-yt-role[hidden], #rs-yt-guest[hidden] {
+  display: none;
+}
+
+.rs-yt-notice {
+  position: fixed;
+  inset-inline-start: 24px;
+  bottom: 24px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  box-sizing: border-box;
+  max-width: min(420px, calc(100vw - 40px));
+  padding: 12px 18px;
+  border: 1px solid #5d6470;
+  border-radius: 12px;
+  background: #202126;
+  color: #fff;
+  box-shadow: 0 4px 16px #0004;
+  font: 500 14px/1.5 Roboto, Arial, sans-serif;
+}
+.rs-yt-notice input {
+  min-width: 220px;
+  padding: 7px;
+  border: 1px solid #8a9098;
+  border-radius: 6px;
+  color: #171717;
+  background: #fff;
+  font: inherit;
+}
+.rs-yt-notice button {
+  align-self: flex-end;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: #454750;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.rs-copy-buffer {
+  position: fixed !important;
+  width: 1px !important;
+  height: 1px !important;
+  inset: 0 auto auto 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+@media (max-width: 850px) {
+  #rs-yt-invite { width: var(--rs-share-height, 36px); padding: 0; }
+  #rs-yt-invite span { display: none; }
+  #rs-yt-controls { gap: 4px; }
+  #rs-yt-role, #rs-yt-guest { padding-inline: 10px; }
+}
+
+/* All rules are scoped to the editor, including form controls. */
+#rs-yt-settings {
+  color-scheme: light;
+  --rs-surface: #fff;
+  --rs-primary: #151c1b;
+  --rs-muted: #565f60;
+  --rs-line: #dee4e4;
+  --rs-chip: #e5f4ef;
+  --rs-accent: #0b705e;
+  --rs-on-accent: #fff;
+  --rs-off: #747d80;
+  --rs-error: #b42318;
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(310px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 18px 16px;
+  background: var(--rs-surface);
+  color: var(--rs-primary);
+  border: 1px solid var(--rs-line);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px #00000010, 0 14px 32px #00000020;
+  font: 400 14px/1.35 Roboto, "Segoe UI", Arial, sans-serif;
+  text-align: left;
+}
+html[dark] #rs-yt-settings,
+#rs-yt-settings.rs-inline.rs-dark {
+  color-scheme: dark;
+  --rs-surface: #242627;
+  --rs-primary: #f4f6f6;
+  --rs-muted: #b7c1c1;
+  --rs-line: #424849;
+  --rs-chip: #1c453f;
+  --rs-accent: #75dfc6;
+  --rs-on-accent: #102521;
+  --rs-off: #737a80;
+  --rs-error: #ffafa3;
+}
+#rs-yt-settings.rs-inline {
+  position: static;
+  width: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#rs-yt-settings :is(button, input) {
+  margin: 0;
+  box-sizing: border-box;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+#rs-yt-settings :is(button, input):disabled {
+  opacity: .65;
+  cursor: progress;
+}
+#rs-yt-settings :is(button, input):focus-visible {
+  outline: 2px solid var(--rs-accent);
+  outline-offset: 3px;
+}
+#rs-yt-settings button {
+  border-radius: 999px;
+  background: none;
+  color: var(--rs-primary);
+  padding: 8px 12px;
+  font: 600 13px/1.25 Roboto, "Segoe UI", Arial, sans-serif;
+}
+#rs-yt-settings button:hover:not(:disabled) {
+  background: var(--rs-line);
+}
+#rs-yt-settings .rs-heading-row,
+#rs-yt-settings .rs-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#rs-yt-settings .rs-heading {
+  font: 600 17px/1.3 Roboto, "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0;
+  color: inherit;
+  margin: 0;
+}
+#rs-yt-settings .rs-close {
+  font: 400 21px/1 Arial, sans-serif;
+  color: var(--rs-muted);
+  margin-right: -6px;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+}
+#rs-yt-settings .rs-slider, #rs-yt-settings .rs-speed {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3px 8px;
+  margin: 13px 0 0;
+  cursor: pointer;
+}
+#rs-yt-settings .rs-label {
+  font-weight: 500;
+}
+#rs-yt-settings .rs-value {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--rs-chip);
+  color: var(--rs-accent);
+  border-radius: 6px;
+  padding: 3px 7px;
+}
+#rs-yt-settings .rs-hint {
+  grid-column: 1/-1;
+  font-size: 12px;
+  color: var(--rs-muted);
+}
+#rs-yt-settings .rs-range {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 22px;
+  accent-color: var(--rs-accent);
+}
+#rs-yt-settings .rs-switch {
+  appearance: none;
+  border-radius: 999px;
+  width: 36px;
+  height: 21px;
+  background: var(--rs-off);
+  padding: 3px;
+}
+#rs-yt-settings .rs-switch::after {
+  content: "";
+  display: block;
+  width: 15px;
+  height: 15px;
+  background: #fff;
+  border-radius: 50%;
+}
+#rs-yt-settings .rs-switch:checked {
+  background: var(--rs-accent);
+}
+#rs-yt-settings .rs-switch:checked::after {
+  transform: translateX(15px);
+  background: var(--rs-on-accent);
+}
+#rs-yt-settings .rs-footer {
+  border-top: 1px solid var(--rs-line);
+  margin-top: 16px;
+  padding-top: 12px;
+}
+#rs-yt-settings .rs-reset {
+  margin-left: -10px;
+}
+#rs-yt-settings .rs-save {
+  background: var(--rs-accent);
+  color: var(--rs-on-accent);
+  min-width: 80px;
+}
+#rs-yt-settings .rs-save:hover:not(:disabled) {
+  background: var(--rs-accent);
+  filter: brightness(.9);
+}
+#rs-yt-settings .rs-error {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--rs-error);
+}
+#rs-yt-settings .rs-error:empty {
+  display: none;
+}
+@media (forced-colors: active) {
+  #rs-yt-settings .rs-switch { appearance: auto; }
+  #rs-yt-settings .rs-switch::after { display: none; }
+}
