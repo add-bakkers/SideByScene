@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "SideByScene",
   "description": "Share a sync link to watch YouTube videos and live streams in sync with friends.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "minimum_chrome_version": "116",
   "permissions": ["storage", "clipboardWrite"],
   "host_permissions": ["https://www.youtube.com/*", "https://youtube.com/*"],

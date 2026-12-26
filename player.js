@@ -355,6 +355,12 @@
   function detach(session, resumeOwnedPause) {
     if (session.detached) return;
     session.detached = true;
+    // The room stops forwarding updates while watching solo. Never jump
+    // back to the pre-detach position when the guest requests a fresh sync.
+    session.remote = null;
+    clearTimeout(session.expiryTimer);
+    clearTimeout(session.retryTimer);
+    session.retryTimer = null;
     release(session, resumeOwnedPause);
     sendStatus(session, '個別視聴・ホストへの追従を停止しました');
     session.callbacks.onDetach?.();

@@ -43,7 +43,7 @@ export function createRooms({ sendTab, loadSettings, saveSettings, openLink = op
   function changeStatus(room, text, force = false) {
     if (room.closed || (!force && text === room.status)) return;
     room.status = text;
-    void notify(room, 'update');
+    if (forTab(room.tabId) === room) void notify(room, 'update');
   }
 
   function startPlayer(room, allowHostBuffer = false) {
@@ -80,7 +80,7 @@ export function createRooms({ sendTab, loadSettings, saveSettings, openLink = op
         pending = null;
         if (!room.started) void startPlayer(room);
       }
-      const text = room.admitted ? room.status : 'ホストの再生位置を確認中';
+      const text = room.following ? (room.playbackStatus || 'ホストの再生位置を確認中') : '個別視聴中';
       room.admitted = true;
       changeStatus(room, text, true);
     }
@@ -218,13 +218,15 @@ export function createRooms({ sendTab, loadSettings, saveSettings, openLink = op
         break;
       case 'localStatus':
         if (room.role === 'guest' && room.following && room.count && typeof data.status === 'string') {
-          changeStatus(room, data.status.slice(0, 140));
+          room.playbackStatus = data.status.slice(0, 140);
+          changeStatus(room, room.playbackStatus);
         }
         break;
       case 'detach':
       case 'follow':
         if (room.role === 'guest' && room === active) {
           room.following = type === 'follow';
+          room.playbackStatus = null;
           if (room.following) {
             await notify(room, 'follow');
             apply(room);
